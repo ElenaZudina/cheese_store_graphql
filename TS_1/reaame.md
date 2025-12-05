@@ -1,4 +1,4 @@
-# TS_2 Drawing App
+# TS_1 Drawing App
 
 Simple drawing application built with **TypeScript** and **Express**.
 
