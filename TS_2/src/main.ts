@@ -4,7 +4,7 @@
 import type { Task, Status } from './types';
 // ВАЖНО: в импортах указываем суффикс .js, чтобы браузер ESM
 // корректно находил скомпиллированные файлы в dist/ без бандлера
-import { loadTasks, savetasks, generateId } from './storage.js';
+import { loadTasks, saveTasks, generateId } from './storage.js';
 import { renderBoard, bindDragAndDrop } from './ui.js';
 
 // Нахождение элементов интерфейса
@@ -29,7 +29,7 @@ let tasks: Task[] = loadTasks();
 // Утилита перерендера и сохранения
 function sync() {
     renderBoard(tasks, columns);
-    savetasks(tasks);
+    saveTasks(tasks);
 }
 
 // Обаработка создания новой задачи
@@ -84,6 +84,7 @@ document.addEventListener('click', (e) => {
     e.preventDefault();
     e.stopPropagation();
     const card = delBtn.closest('.card') as HTMLElement || null;
+    const id = card?.dataset.id;
     if (!id) return;
     // Фактическое удаление и синхронизация
     tasks = tasks.filter((t) => t.id !== id);
