@@ -34,7 +34,7 @@ async function update(req, res) {
     if (!item) return res.status(404).json({ error: 'Not found'});
     const { name, desc, time, price } = req.body;
     let { pic } = req.body;
-    if (!pic || !pic.trim()) pic = '/img/jpg.png';
+    if (!pic || !pic.trim()) pic = '/img/pic.jpg';
     await item.update({ name, desc, time, price, pic });
     res.json(item);
 }
