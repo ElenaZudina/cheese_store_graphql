@@ -66,14 +66,19 @@ app.get('/swagger.json', (req, res) => res.json(swaggerDocument));
 // Инициализация БД и запуск сервера
 const port = process.env.PORT || 3000;
 
-// initDb создает БД таблицы и тестовые данные
-initDb()
-    .then(() => {
-        // Запуск сервера - пользователь запустит его сам через npm start
-        app.listen(port, () => {
-            console.log(`MyTour listening on http://localhost:${port}`);
+// Запускаем сервер только если файл запущен напрямую (не через require)
+if (require.main === module) {
+    // initDb создает БД таблицы и тестовые данные
+    initDb()
+        .then(() => {
+            app.listen(port, () => {
+                console.log(`MyTour listening on http://localhost:${port}`);
+            });
+        })
+        .catch((err) => {
+            console.error('Failed to init DB:', err);
         });
-    })
-    .catch((err) => {
-        console.error('Failed to init DB:', err);
-    });
+}
+
+// Экспортируем для тестов
+module.exports = { app, initDb };

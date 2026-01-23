@@ -14,10 +14,10 @@ router.post('/login', auth.postLogin);
 router.post('/logout', auth.postLogout);
 
 // CRUD товаров (веб)
-router.get('/products/new', requireAdmin, product.newForm);
-router.post('/products', requireAdmin, product.create);
-router.get('/products/:id/edit', requireAdmin, product.editForm);
-router.post('/products/:id', requireAdmin, product.update);
-router.post('/products/:id/delete', requireAdmin, product.remove);
+router.get('/products/new', requireAuth, requireAdmin, product.newForm);
+router.post('/products', requireAuth, requireAdmin, product.create);
+router.get('/products/:id/edit', requireAuth, requireAdmin, product.editForm);
+router.post('/products/:id', requireAuth, requireAdmin, product.update);
+router.post('/products/:id/delete', requireAuth, requireAdmin, product.remove);
 
 module.exports = router;
