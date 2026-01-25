@@ -1,6 +1,6 @@
 import express, { Request, Response } from 'express';
 import fs from 'fs';
-import path from 'path';
+import path from 'path';            
 
 const app = express();
 const port = 3000;
@@ -74,6 +74,10 @@ app.delete('/images', (req, res) => {
     });
 });
 
-app.listen(port, () => {
-    console.log(`Server is running at http://localhost:${port}`);
-});
+if (require.main === module) {
+    app.listen(port, () => {
+        console.log(`Server is running at http://localhost:${port}`);
+    });
+}
+
+export default app;
