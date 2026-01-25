@@ -4,11 +4,15 @@
     "private": true,
     "description": "Simple Kanban-style TODO board in TypeScript with localStorage",
     "scripts": {
+        "test": "jest",
         "build": "tsc -p .",
         "clean": "powershell -NoProfile -Command \"if (Test-Path dist) {Remove-Item -Recurse -Force dist }\"",
         "dev": "npm run build -- -- watch"
     },
     "devDependencies": {
         "typescript": "^5.6.3"
+    },
+    "dependencies": {
+        "jest": "^30.2.0"
     }
 }
