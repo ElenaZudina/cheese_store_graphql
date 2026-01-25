@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.json", // Extend the main tsconfig
+  "compilerOptions": {
+    "module": "CommonJS", // Crucial for Jest
+    "outDir": "jest-out", // A temporary output directory for tests
+    "types": ["jest", "node"], // Include Jest and Node types
+    "rootDir": "." // Set rootDir to current directory for tests
+  },
+  "include": [
+    "src/**/*.ts",
+    "tests/**/*.ts"
+  ]
+}
